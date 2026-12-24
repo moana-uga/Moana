@@ -77,6 +77,15 @@ Cette clé n’est pas un mot de passe : elle sert seulement à désigner la bo�
 - Ajouter une rubrique : un dossier dans `src/content`, une collection dans `content.config.ts`, la même dans `config.yml`, puis la lecture dans `lib/content.ts`.
 - Essai en local, dans Chrome ou Edge : `npm run dev`, ouvrir `http://localhost:4321/admin/index.html` et choisir « Travailler avec un dépôt local ». Les fichiers sont modifiés sur le disque, sans commit.
 
+## Prévu au passage sur Cloudflare
+
+Décidé : le site public passera sur Cloudflare Pages avec le **mode relecture** de l’espace bureau (`publish_mode: editorial_workflow` dans `frontend/public/admin/config.yml`).
+
+- **Aujourd’hui** : décocher « Publié » retire la fiche du site public jusqu’à ce qu’on la recoche ; il n’y a pas d’ancienne version gardée en ligne.
+- **Ensuite** : chaque modification part dans un brouillon à part, et l’ancienne version reste en ligne. Dans l’espace bureau, un tableau suit les brouillons (Brouillon, En relecture, Prêt) ; un clic sur « Publier » remplace l’ancienne version. Cela vaut pour toutes les rubriques, textes des pages compris. La case « Publié » ne servira plus qu’à masquer une fiche.
+- **Aperçu** : Cloudflare Pages construit une adresse d’aperçu pour chaque brouillon, pour voir le rendu avant de publier.
+- **À faire alors** : activer le mode dans `config.yml`, puis demander à chaque membre d’ajouter la permission *Pull requests : Read and write* à sa clé d’accès (inutile avec le bouton « Se connecter avec GitHub », dont la GitHub App a déjà cette permission).
+
 ## Pas prévu pour l’instant
 
 Il n’y a ni base de données ni serveur : le contenu est petit, change peu et n’a qu’une personne pour le modifier. Les adhésions et les paiements restent sur HelloAsso. Une base de données deviendra utile si le site doit enregistrer des données envoyées par les visiteurs, par exemple des inscriptions ou un espace adhérent. Les fiches étant déjà structurées, elles pourront alors y être importées.
