@@ -6,7 +6,8 @@ Le bureau modifie le contenu du site depuis l’espace bureau, sans toucher au c
 
 | Rubrique de l’espace bureau | Ce qu’elle change sur le site |
 |---|---|
-| Événements | Le prochain événement (accueil et Événements) et les listes d’événements |
+| Événements | Les fiches et les listes d’événements |
+| Événement à la une | L’événement du grand bloc « À la une » (accueil et Événements), choisi dans une liste |
 | Équipe | Les cartes « Rencontrez l’équipe » de L’asso : prénom, rôle, photo, ordre, carte de la présidence |
 | Pôles | La section « Nos pôles » de L’asso |
 | Notre histoire | La frise de L’asso, la plus récente étape en haut |
@@ -33,7 +34,7 @@ Restent dans le code : les noms du menu, les textes d’aide pour les lecteurs d
 - **Photos** : envoyer la photo depuis le champ « Photo ». Le site la redimensionne et la compresse tout seul. Publier seulement des photos autorisées par les personnes reconnaissables et par leur auteur.
 - **Logos des partenaires** : envoyer le logo officiel, fourni ou autorisé par le partenaire, dans le champ « Logo » de sa fiche. De préférence en PNG ou SVG sur fond transparent. Le logo garde ses couleurs sur une tuile claire. Sans logo, le nom du partenaire s’affiche à la place.
 - **Événements passés** : un événement passe de lui-même dans « Passé » le lendemain de sa date. Le site est republié chaque nuit pour cela.
-- **Événement majeur** (grand bloc « À la une » de l’accueil et de la page Événements) : le seul événement coché « Événement majeur », même s’il est passé ; son bouton Participer disparaît alors. Un seul à la fois : décocher l’ancien en cochant le nouveau (si plusieurs restent cochés, celui à la date la plus récente l’emporte). Sans case cochée, le bloc indique qu’aucun événement n’est à la une.
+- **Événement à la une** (grand bloc « À la une » de l’accueil et de la page Événements) : dans la rubrique « Événement à la une », choisir l’événement dans la liste déroulante. Un seul à la fois : en choisir un autre remplace le précédent. Il reste à la une même passé (son bouton de réservation disparaît alors). Vider le champ pour n’en montrer aucun : le bloc indique qu’aucun événement n’est à la une.
 - **Fiche événement** : un clic sur une carte d’événement ouvre sa fiche, avec la date, l’heure, le lieu, la « Description détaillée » (ou la courte si elle est vide) et le bouton « Réserver sur HelloAsso » quand l’événement est à venir et a un lien d’inscription. Le bouton suit toujours le « Lien d’inscription », même sur un événement fictif.
 - **Champs facultatifs** (heure, lieu, lien, photo, crédit, description détaillée) : on peut les laisser vides ou les vider, la publication ne bloque pas.
 - **Liens** : un lien tapé sans `https://` (par exemple `helloasso.com/…`) est complété tout seul.

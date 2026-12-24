@@ -145,16 +145,14 @@ export const eventCards: EventCard[] = eventEntries
 export const eventsIncludeDemo = eventEntries.some(({ data }) => data.demo);
 
 
-// The major event: the board ticks « Événement majeur » on one event and only that one fills the big block,
-// past or upcoming. With no tick, the block shows its empty state. If several are ticked by mistake, the one
-// with the latest date wins and the build says so.
-const majorEvents = eventEntries
-  .filter(({ data }) => data.featured)
-  .sort((first, second) => second.data.date.getTime() - first.data.date.getTime());
-if (majorEvents.length > 1) {
-  console.warn(`[moana] Several events are marked as major (${majorEvents.map(({ id }) => id).join(", ")}); showing ${majorEvents[0].id}.`);
+// The event « À la une »: the board picks one event from a dropdown (src/content/reglages/a-la-une.yaml), so there
+// is only ever one. It fills the big block, past or upcoming. With none picked, or if the picked event is a draft
+// outside the review site or was deleted, the block shows its empty state.
+const featuredId = (await getCollection("featuredEvent"))[0]?.data.event;
+const major = featuredId ? eventEntries.find(({ id }) => id === featuredId) : undefined;
+if (featuredId && !major && (await getCollection("events")).every(({ id }) => id !== featuredId)) {
+  console.warn(`[moana] The event « à la une » (${featuredId}) no longer exists; the block shows its empty state.`);
 }
-const major = majorEvents[0];
 const majorIsPast = major && isoDay(major.data.date) < today;
 
 export const nextEvent = major && {

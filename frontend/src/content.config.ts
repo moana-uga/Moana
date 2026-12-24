@@ -85,8 +85,6 @@ const events = defineCollection({
         licenseUrl: z.string().url(),
       }).optional(),
     ),
-    /** The one major event shown in the big block on the home and events pages, past or upcoming. */
-    featured: z.boolean().default(false),
     participationUrl: optional(z.string()),
     /** Invented for the layout: the site says so and registration stays closed. */
     demo: z.boolean().default(false),
@@ -104,6 +102,12 @@ const gallery = defineCollection({
     date: z.coerce.date(),
     published,
   }),
+});
+
+/** The event in the big « À la une » block: one file holding an event's id, chosen from a dropdown in the editor. */
+const featuredEvent = defineCollection({
+  loader: glob({ pattern: "a-la-une.yaml", base: "./src/content/reglages" }),
+  schema: z.object({ event: optional(z.string()) }),
 });
 
 const presidentWord = defineCollection({
@@ -225,5 +229,5 @@ const contactPage = page("contact", {
 
 export const collections = {
   members, poles, history, partners, events, gallery, presidentWord,
-  siteLinks, homePage, assoPage, eventsPage, galleryPage, partnersPage, contactPage,
+  featuredEvent, siteLinks, homePage, assoPage, eventsPage, galleryPage, partnersPage, contactPage,
 };
