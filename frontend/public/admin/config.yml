@@ -46,7 +46,7 @@ collections:
       - { label: Lieu, name: venue, widget: string, required: false }
       - { label: Description, name: summary, widget: text, hint: "Une ou deux phrases, montrées sur la carte." }
       - { label: Description détaillée, name: details, widget: text, required: false, hint: "Le programme, le public, ce qu’il faut apporter… Montrée dans la fiche qui s’ouvre au clic sur la carte. Vide, la description courte la remplace." }
-      - { label: Photo, name: image, widget: image, required: false, hint: "Sans photo, l’événement peut être l’événement majeur mais n’apparaît pas dans la liste des événements." }
+      - { label: Photo, name: image, widget: image, required: false, hint: "Sans photo, l’événement peut être à la une mais n’apparaît pas dans la liste des événements." }
       - label: Crédit photo
         name: credit
         widget: object
@@ -58,7 +58,6 @@ collections:
           - { label: Page de la photo, name: source, widget: string }
           - { label: Licence, name: license, widget: string }
           - { label: Lien de la licence, name: licenseUrl, widget: string }
-      - { label: Événement majeur, name: featured, widget: boolean, default: false, hint: "Un seul à la fois : cet événement occupe le grand bloc de l’accueil et de la page Événements, même une fois passé (le bouton Participer disparaît alors). Décoche l’ancien quand tu en coches un nouveau. Si aucun n’est coché, le bloc annonce qu’aucun événement n’est à la une." }
       - { label: Lien d’inscription, name: participationUrl, widget: string, required: false, hint: "Lien HelloAsso ou formulaire. Sans lien, le bouton Participer est masqué." }
       - { label: Événement fictif, name: demo, widget: boolean, default: false, hint: "Contenu de démonstration, à supprimer avant le lancement." }
       # Shared with the other collections through YAML anchors.
@@ -68,6 +67,25 @@ collections:
         widget: boolean
         default: true
         hint: Décoché, la fiche reste en brouillon et n’apparaît que sur le site de relecture.
+
+  # The single event shown in the big « À la une » block: a dropdown, so only one can be chosen.
+  - name: featured
+    label: Événement à la une
+    files:
+      - name: featured-event
+        label: Événement à la une
+        file: frontend/src/content/reglages/a-la-une.yaml
+        format: yaml
+        fields:
+          - label: Événement à la une
+            name: event
+            widget: relation
+            collection: events
+            value_field: "{{slug}}"
+            search_fields: [title]
+            display_fields: ["{{title}} ({{date}})"]
+            required: false
+            hint: "L’événement montré en grand sur l’accueil et la page Événements, à venir ou passé. Un seul à la fois : en choisir un autre remplace le précédent. Vider le champ pour n’en montrer aucun."
 
   - name: members
     label: Équipe
@@ -322,8 +340,8 @@ collections:
         format: yaml
         fields:
           - { label: Titre de la page, name: title, widget: string }
-          - { label: Titre du bloc de l’événement majeur, name: upcomingLabel, widget: string, hint: "Aussi sur l’accueil." }
-          - { label: Texte quand aucun événement n’est majeur, name: noUpcoming, widget: text }
+          - { label: Titre du bloc « À la une », name: upcomingLabel, widget: string, hint: "Aussi sur l’accueil. L’événement se choisit dans « Événement à la une »." }
+          - { label: Texte quand aucun événement n’est à la une, name: noUpcoming, widget: text }
           - { label: Bouton vers les annonces, name: announcementsButton, widget: string, hint: "Mène à Instagram." }
           - { label: Titre de la liste, name: listTitle, widget: string }
           - { label: Titre de la page « Tous les événements », name: fullListTitle, widget: string }

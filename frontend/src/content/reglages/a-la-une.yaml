@@ -1,0 +1,3 @@
+# The one event shown in the big « À la une » block of the home and events pages.
+# Edited in /admin, « Événement à la une ». Holds the event's file name (without .yaml), or nothing.
+event: 2025-10-11-atelier-cuisine-au-tajine
